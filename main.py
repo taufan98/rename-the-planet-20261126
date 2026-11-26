@@ -32,6 +32,9 @@ def main() -> int:
     assert 1 <= len(line) <= MAX_CHARS, f"entry is {len(line)} chars, must be 1-{MAX_CHARS}"
     assert "\n" not in line and "\r" not in line, "entry must be a single line"
     assert line.strip(), "entry must not be only whitespace"
+    # Tight wording: the judge rewards every word doing work, so no
+    # leading/trailing padding may sneak in around the joke.
+    assert line == line.strip(), "entry must not start or end with whitespace"
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     if not os.path.isdir(out_dir):
